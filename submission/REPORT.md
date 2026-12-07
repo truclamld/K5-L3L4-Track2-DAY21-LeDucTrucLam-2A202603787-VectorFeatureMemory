@@ -1,8 +1,8 @@
 # Báo cáo Lab 21: tra giao dịch tương tự trong luồng phê duyệt thẻ
 
-Họ tên: _(điền)_ · MSSV: _(điền)_ · Mã học viên (`--team`): _(điền)_
+Họ tên: _Lê Đức Trúc Lâm_ · MSSV: _2A202603787_ · Mã học viên (`--team`): _(điền)_
 
-Máy đo: CPU _(điền)_, số lõi _(điền)_, RAM _(điền)_, hệ điều hành _(điền)_, compose dùng (`compose.yaml` hay thêm `compose.small.yaml`): _(điền)_
+Máy đo: CPU _Apple M4 Pro_, số lõi _14 lõi CPU_, RAM _24 GB_, hệ điều hành _macOS 27 Golden Gate_, compose dùng (`compose.yaml` hay thêm `compose.small.yaml`): _compose.yaml_
 
 Quy ước: mọi con số phải có trong `results/`. Ghi đường dẫn tệp và dòng (hoặc tham số) sau mỗi số. 3–5 trang, memo Phần E tối đa 1 trang.
 
@@ -10,16 +10,27 @@ Quy ước: mọi con số phải có trong `results/`. Ghi đường dẫn tệ
 
 **A1.** Bảng chia ngân sách 100 ms:
 
-| Bước trong luồng phê duyệt | Ước lượng (ms) | Lý do |
-|---|---:|---|
-| _(điền)_ | _(điền)_ | _(điền)_ |
-| Tra vector | ≤ 25 (p99) | _(điền)_ |
+| Bước trong luồng phê duyệt                 | Ước lượng (ms) | Lý do                                                                                                                                                                        |
+|--------------------------------------------|---------------:|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| _Mạng và API_                              |        _10-20_ | _Quá trình vận chuyển yêu cầu từ hệ thống đến dịch vụ phê duyệt, phụ thuộc vào đường truyền mạng nên sẽ nằm trong khoảng 10-20ms_                                            |
+| _Tiền xử lý feature và chạy rule_          |         _≤ 20_ | _Quá trình xử lý và chuẩn hoá dữ liệu như số tiền, số dư đòi hỏi quá trình tra soát cẩn thận từ lịch sử giao dịch từ database. Tác vụ có thể nhanh hơn nếu chạy concurrent._ |
+| Tra vector                                 |     ≤ 25 (p99) | _Quá trình kiểm tra các giao dịch gần nhất xung quanh giao dịch đang xét để chuẩn bị tính điểm. Khi p99 đạt 25ms hoặc ít hơn, 99% quá trình tra sẽ cần xong trong 25ms._     |
+| _Tính điểm từ hàng xóm (NN) và quyết định_ |           ≤ 20 | _Tính điểm từ các kết quả gần nhất có nhãn gian lận và tính điểm rồi ra quyết định dựa trên các ngưỡng đặt ra. Tốc độ phụ thuộc vào thuật toán train và cấu hình máy_        |
+| _Ghi lại log_                              |             10 | _Log về quá trình phê duyệt cần được thực hiện trước khi thông báo quyết định, nên được tính vào ngân sách_                                                                  |
 
-Vì sao SLO đặt trên p99 chứ không phải trung bình: _(điền)_
+Vì sao SLO đặt trên p99 chứ không phải trung bình: _Chỉ số p50 phản ánh hầu hết các giao dịch đều nhanh hơn mức trung bình, nhưng sẽ không phản ánh được những trường hợp giao dịch bị chậm trễ. Điều này sẽ làm ảnh hưởng đến SLO và kế đến là SLA với khách hàng. p99 phát hiện 1% giao dịch chậm trong 99% các giao dịch nhanh, giúp kịp thời phát hiện các giao dịch chậm bất thường và khắc phục để đảm bảo SLO và SLA._
 
-**A2.** p50 và p99 của exact search trên PaySim (`results/fraud.csv`, dòng `index=none`): _(điền)_. Có cần ANN ở quy mô này không, và từ quy mô nào thì bắt buộc: _(điền)_
+**A2.** p50 và p99 của exact search trên PaySim (`results/fraud.csv`, dòng `index=none`): _p50: 6.542ms; p99: 7.375ms_. 
 
-**A3.** Đầu gối trong `results/ramp.csv` và `results/ramp.png`: _(điền)_. Kiểm `L=X*R` so với `conc`: _(điền)_. Số replica cho 2 000 TPS giờ cao điểm, kèm cách tính: _(điền)_
+Có cần ANN ở quy mô này không, và từ quy mô nào thì bắt buộc: _Với p99 đo được bằng 7.375ms, thấp hơn mức ước lượng 25ms, ở mức 70119 hàng trong dữ liệu (theo kết quả trả về trong terminal), chưa cần dùng đến ANN cho quy mô này._
+
+_Theo cách tính tỉ lệ, với mức 7.375ms trên 70119 hàng, thì mô hình đạt 25ms ở mức xấp xỉ **237691 hàng**. Đây chính là ngưỡng quy mô sử dụng ANN._
+
+**A3.** Đầu gối trong `results/ramp.csv` và `results/ramp.png`: _Tại mức concurrent 8 sang 16, mức QPS (truy vấn/giây) giảm nhẹ, nhưng độ trễ ở p99 tăng vọt. Do vậy mức 8 được chọn làm mức đầu gối_. 
+
+Kiểm `L=X*R` so với `conc`: _(điền)_. 
+
+Số replica cho 2 000 TPS giờ cao điểm, kèm cách tính: _(điền)_
 
 ## Phần B: index và đánh đổi
 
