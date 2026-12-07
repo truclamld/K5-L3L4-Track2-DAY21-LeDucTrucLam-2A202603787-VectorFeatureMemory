@@ -52,7 +52,7 @@ _Cái giá phải trả: Chỉ số recall của VectorChord cao hơn HNSW, như
 
 `halfvec` giảm dung lượng bao nhiêu, và vì sao QPS có thể tăng: _(điền)_
 
-**B2.** Ba lần chạy lại cùng một điểm (cấu hình: _(điền)_): QPS _(điền)_, recall _(điền)_. Khác biệt tối thiểu đáng tin giữa hai cấu hình: _(điền)_
+**B2.** Ba lần chạy lại cùng một điểm (cấu hình: _ef_search=40_): QPS _3746.8 - 3770.4 - 3719.5_, recall _4.18 - 4.04 - 4.12_. Khác biệt tối thiểu đáng tin giữa hai cấu hình: _(điền)_
 
 **B3.** Bảng PaySim (`results/fraud.csv`):
 
