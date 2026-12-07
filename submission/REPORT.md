@@ -28,9 +28,11 @@ _Theo cách tính tỉ lệ, với mức 7.375ms trên 70119 hàng, thì mô hì
 
 **A3.** Đầu gối trong `results/ramp.csv` và `results/ramp.png`: _Tại mức concurrent 8 sang 16, mức QPS (truy vấn/giây) giảm nhẹ, nhưng độ trễ ở p99 tăng vọt. Do vậy mức 8 được chọn làm mức đầu gối_. 
 
-Kiểm `L=X*R` so với `conc`: _(điền)_. 
+Kiểm `L=X*R` so với `conc`: _Số truy vấn đồng thời được tính `1927.6 * 2.07 / 1000 = ~3.990`, bằng với chỉ số `little_L = 3.99`. Chứng tỏ chỉ số L rất gần với số concurrent_. 
 
-Số replica cho 2 000 TPS giờ cao điểm, kèm cách tính: _(điền)_
+Số replica cho 2 000 TPS giờ cao điểm, kèm cách tính: _Giả sử 1 giao dịch gọi truy vấn 1 lần, thì 2000 TPS sẽ yêu cầu 2000 QPS. Ở mức cận đầu gối là 4 concurrent, số QPS trong 1 replica là 1927.6. Do đó nếu vận hành ở 4 concurrent thì cần:_
+
+_`Ceiling(2000/1927.6) = Celing(1.037) = 2 (replica)`_
 
 ## Phần B: index và đánh đổi
 
