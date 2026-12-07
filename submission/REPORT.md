@@ -38,11 +38,19 @@ _`Ceiling(2000/1927.6) = Celing(1.037) = 2 (replica)`_
 
 **B1.** Bảng cấu hình (ít nhất 3, tính cả `pg-hnsw`, có ít nhất 1 Postgres không phải HNSW float32 và 1 Qdrant có nén). Kèm `results/pareto.png`.
 
-| engine | `--opt` | build (s) | dung lượng (MB) | RAM (MB) | `--set` rẻ nhất đạt recall ≥ 0,90 | recall | QPS |
-|---|---|---:|---:|---:|---|---:|---:|
-| _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_ |
+| engine        | `--opt`    |  build (s) | dung lượng (MB) | RAM (MB) | `--set` rẻ nhất đạt recall ≥ 0,90 |   recall |       QPS |
+|---------------|------------|-----------:|----------------:|---------:|-----------------------------------|---------:|----------:|
+| _pg-hnsw_     | _Mặc định_ | _Mặc định_ |         _371.1_ |    _829_ | _ef_search=20_                    | _0.9083_ |  _5559.1_ |
+| _pg-vchordrq_ | _Mặc định_ | _Mặc định_ |         _394.3_ |  _852.6_ | _probes=20_                       | _0.9507_ |  _2641.6_ |
+| _qd-int8_     | _Mặc định_ | _Mặc định_ |         _755.0_ |  _395.3_ | _ef=32_                           | _0.9081_ | _11862.9_ |
 
-VectorChord so với HNSW (thời gian build và cái giá phải trả): _(điền)_. `halfvec` giảm dung lượng bao nhiêu, và vì sao QPS có thể tăng: _(điền)_
+VectorChord so với HNSW (thời gian build và cái giá phải trả): 
+
+_Thời gian build VectorChord: 8.2s; Thời gian build HNSW: 72,9 s_.
+
+_Cái giá phải trả: Chỉ số recall của VectorChord cao hơn HNSW, nhưng tốc độ truy vấn chậm hơn so với HNSW._
+
+`halfvec` giảm dung lượng bao nhiêu, và vì sao QPS có thể tăng: _(điền)_
 
 **B2.** Ba lần chạy lại cùng một điểm (cấu hình: _(điền)_): QPS _(điền)_, recall _(điền)_. Khác biệt tối thiểu đáng tin giữa hai cấu hình: _(điền)_
 
